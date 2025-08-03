@@ -1,0 +1,263 @@
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Avenir Next", "Helvetica Neue", sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+/* Navbar styles */
+.navbar {
+  background: #fff !important;
+  box-shadow: 0 2px 10px rgba(52, 52, 52, 0.2);
+}
+
+.navbar-brand {
+  color: #ed3c47 !important;
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  margin-left: 12vw;
+}
+
+.navbar-nav {
+  margin-right: 8vw;
+  gap: 1.8rem;
+}
+
+.nav-link {
+  color: #949494 !important;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+.nav-link:hover {
+  color: #282828 !important;
+}
+
+.navbar-toggler {
+  border: none;
+  margin-right: 8vw;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* Custom burger icon */
+.navbar-toggler-icon {
+  background-image: none;
+  width: 25px;
+  height: 3px;
+  background-color: #949494;
+  border-radius: 2px;
+  position: relative;
+}
+
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 3px;
+  background-color: #949494;
+  border-radius: 2px;
+  left: 0;
+}
+
+.navbar-toggler-icon::before {
+  top: -8px;
+}
+.navbar-toggler-icon::after {
+  top: 8px;
+}
+
+/* Mobile menu styling */
+.navbar-collapse {
+  background: #fff;
+  margin-top: 1px;
+  border-radius: 1px;
+}
+
+@media (max-width: 767px) {
+  .navbar-brand {
+    margin-left: 4vw;
+    font-size: 1.2rem;
+  }
+  .navbar-toggler {
+    margin-right: 4vw;
+  }
+  .navbar-nav {
+    margin-right: 0;
+    padding: 0.5rem 1rem;
+    text-align: left;
+  }
+  .nav-link {
+    font-size: 13px !important;
+    padding: 0.3rem 0 !important;
+  }
+}
+
+/* navbar Dropdown style */
+.dropdown-menu {
+  background: #fff;
+  border: 1px solid #efefef;
+  box-shadow: 0 2px 10px rgba(52, 52, 52, 0.1);
+  border-radius: 8px;
+  margin-top: 5px;
+  min-width: 200px;
+}
+
+.dropdown-item {
+  color: #949494 !important;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  padding: 10px 20px;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  color: #282828 !important;
+  background-color: #f8f8f8;
+}
+
+/* Dropdown toggle arrow styling */
+.dropdown-toggle::after {
+  border-top: 0.3em solid #949494;
+  border-right: 0.3em solid transparent;
+  border-left: 0.3em solid transparent;
+  margin-left: 0.5em;
+}
+
+.nav-item.dropdown:hover .dropdown-toggle::after {
+  border-top-color: #282828;
+}
+
+/* Mobile dropdown styling */
+@media (max-width: 767px) {
+  .dropdown-menu {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    margin-top: 0;
+    padding-left: 20px;
+  }
+  .dropdown-item {
+    color: #949494 !important;
+    padding: 0.2rem 20px;
+    font-size: 12px;
+  }
+}
+
+/* Main content wrapper */
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 15px;
+  min-height: 0;
+  overflow-y: auto;
+  background: #ffffff;
+}
+
+/* Centered container */
+.payment-container {
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  padding-bottom: 40px;
+}
+
+/* Status headings */
+.status-heading {
+  font-size: 26px;
+  font-weight: 600;
+  color: #28a745; /* Green for success */
+  margin-bottom: 20px;
+}
+
+.status-failed {
+  font-size: 26px;
+  font-weight: 600;
+  color: #b00020; /* Red for failure */
+  margin-bottom: 20px;
+}
+
+/* Card layout */
+.payment-card {
+  background: #ffffff;
+  border: 1px solid #f0f0f0;
+  border-radius: 10px;
+  padding: 30px 24px;
+  box-shadow: 0 6px 20px rgba(27, 27, 27, 0.08);
+  text-align: left;
+  margin-top: 20px;
+}
+
+/* Card heading */
+.payment-card > h2 {
+  font-size: 20px;
+  color: #01290f;
+  margin-bottom: 20px;
+}
+
+/* Grid layout for receipt list */
+.payment-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Item styling */
+.payment-list li {
+  padding: 12px 16px;
+  border-bottom: 1px solid #919191;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+}
+
+.payment-list li strong {
+  font-weight: 600;
+  color: #0e0e0e;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+/* Fallback to 1 column on small screens */
+@media (max-width: 576px) {
+  .payment-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Error alert box */
+.alert-error {
+  background-color: #ffe0e0;
+  color: #b10000;
+  border-left: 5px solid #b10000;
+  padding: 15px;
+  border-radius: 6px;
+  text-align: center;
+  margin-top: 20px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
